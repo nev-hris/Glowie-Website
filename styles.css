@@ -1337,9 +1337,9 @@ svg {
 /* Mobile */
 @media (max-width: 600px) {
   :root {
-    /* One big card per screen, with the next one peeking in from the right */
-    --card-width: calc(100vw - 80px);
-    --card-gap: 16px;
+    /* About one and a half cards on screen, so it's clear you can swipe */
+    --card-width: 58vw;
+    --card-gap: 14px;
   }
 
   .btn-app {
@@ -1349,8 +1349,8 @@ svg {
   /* Center the text and darken the photo so the title stays readable */
   .hero {
     justify-content: center;
-    padding: 3rem 1.5rem;
-    min-height: 460px;
+    padding: 2rem 1.5rem;
+    min-height: 300px;
     background:
       linear-gradient(rgba(30, 26, 24, 0.45), rgba(30, 26, 24, 0.45)),
       url("assets/landingbg.png") 30% center / cover no-repeat,
@@ -1362,6 +1362,15 @@ svg {
   .hero::before,
   .hero::after {
     display: none;
+  }
+
+  .hero-title {
+    font-size: 3.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    margin: 0.8rem 0;
   }
 
   .recommend-card {
@@ -1388,9 +1397,9 @@ svg {
 
   .carousel-track {
     width: 100%;
-    /* Left space for the overlapping badge, right space so the last card can snap */
-    padding: 16px 48px 8px 24px;
-    scroll-padding-left: 24px;
+    /* Space on the left for the overlapping badge */
+    padding: 14px 20px 8px 20px;
+    scroll-padding-left: 20px;
     /* Stops a swipe from flying past several cards at once */
     overscroll-behavior-x: contain;
   }
@@ -1403,8 +1412,72 @@ svg {
     transform: none; /* no "lift" effect on touch screens */
   }
 
-  /* Bigger, easier-to-tap Order button */
+  /* ----- Smaller, compact product cards (carousel and Shop) ----- */
+  .product-card {
+    padding: 10px 10px 12px;
+  }
+
+  .product-badge {
+    top: -10px;
+    left: -10px;
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+  }
+
+  .product-badge img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .product-rating {
+    top: 6px;
+    right: 6px;
+    font-size: 0.6rem;
+    padding: 1px 6px;
+  }
+
+  .product-media {
+    margin-bottom: 0.5rem;
+  }
+
+  .product-name {
+    font-size: 0.95rem;
+  }
+
+  .product-benefit {
+    font-size: 0.72rem;
+  }
+
+  /* Price on top, full-width button below, so nothing gets squashed */
+  .product-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+  }
+
+  .product-price {
+    font-size: 0.9rem;
+  }
+
   .product-card .btn-order {
-    padding: 0.45em 0.9em;
+    padding: 0.4em;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  /* Shop page: two drinks side by side */
+  #shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 12px;
+  }
+
+  .page-inner {
+    padding-top: 1rem;
+  }
+
+  .page-header {
+    margin-bottom: 1.5rem;
   }
 }
