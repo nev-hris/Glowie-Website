@@ -1,0 +1,276 @@
+/* =========================================================
+   GLOWIE WORLD – index.css
+   Most styling lives in the components as Tailwind classes.
+   This file only holds:
+   1. Tailwind + your fonts
+   2. Theme (colors, fonts, screen sizes)  ← edit these first
+   3. Base styles (page defaults)
+   4. A few effects that are easier to read as plain CSS
+   ========================================================= */
+
+/* ---------- 1. TAILWIND + FONTS ---------- */
+@import "tailwindcss";
+
+/* Make "hover:" work on every device, like the original site
+   (Tailwind normally turns hover effects off on touch screens) */
+@custom-variant hover (&:hover);
+
+/* Your Gilroy font files (public/assets) */
+@font-face {
+  font-family: "Gilroy";
+  src: url("/assets/Gilroy-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("/assets/gilroy-bold-italic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- 2. THEME ----------
+   Every color here becomes a Tailwind class:
+   --color-pink → bg-pink, text-pink, border-pink …           */
+@theme {
+  --color-nav: #9c8a80;
+  --color-pink: #f4a3a5;
+  --color-pink-hover: #f08f92;
+  --color-brown: #8a766b;
+  --color-brown-dark: #6f5d53;
+  --color-cream: #f3e4d4;
+  --color-cream-border: #c7b29c;
+  --color-text: #2f2a28;
+  --color-text-light: #5e5652;
+  --color-border: #dcdcdc;
+  --color-avatar: #d9c8bd;
+  --color-success: #5c8a62;
+
+  /* Gilroy for everything (font-sans); the serif is for big titles (font-display) */
+  --font-sans: "Gilroy", Arial, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+
+  /* Screen sizes used by "max-sm:" (phones) and "max-md:" (tablets & phones)
+     max-sm: = 600px wide or less, max-md: = 900px wide or less */
+  --breakpoint-sm: 601px;
+  --breakpoint-md: 901px;
+
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+  /* Same smooth "ease" timing as the original site */
+  --default-transition-timing-function: ease;
+
+  /* Little "pop" on the cart counter when you add something (animate-bump) */
+  --animate-bump: bump 0.35s ease;
+
+  @keyframes bump {
+    50% {
+      transform: scale(1.4);
+    }
+  }
+}
+
+/* ---------- 3. BASE STYLES ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--color-text);
+    background: #ffffff;
+    line-height: 1.4;
+  }
+
+  /* Stops the page scrolling behind the open cart (added in App.tsx) */
+  body.no-scroll {
+    overflow: hidden;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  /* Image protection: can't be dragged, selected or long-pressed to save
+     (App.tsx also blocks right-click on images) */
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Shared style for all small line icons */
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* ---------- 4. EFFECTS AS PLAIN CSS ---------- */
+
+/* Shared button behaviour: smooth color changes + a small "press" effect.
+   Used as the class "btn" in the components. */
+@utility btn {
+  display: inline-block;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+/* Nav links: soft highlight + an underline that grows from the middle.
+   The current page gets aria-current="page" (set in Header.tsx). */
+@utility nav-link {
+  position: relative;
+  display: inline-block;
+  color: #ffffff;
+  font-size: clamp(0.95rem, 1.3vw, 1.25rem);
+  padding: 0.35em 1em;
+  border-radius: 30px;
+  transition: background-color 0.2s, transform 0.15s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 1em;
+    right: 1em;
+    bottom: 0.2em;
+    height: 1.5px;
+    background: #ffffff;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Small "press" effect while clicking */
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  &[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  @variant max-md {
+    font-size: 1.2rem;
+
+    &::after {
+      bottom: 0.1em;
+    }
+  }
+}
+
+/* Hides the scrollbar of the carousel (you scroll with arrows / swipe) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ----- Hero (landing photo) -----
+   Desktop = 3 layers (bottom → top):
+   1. ::before – a blurred copy of the photo filling the whole area
+   2. .hero-photo – the real photo, shown whole, fading out on its right edge
+   3. ::after – a soft dark tint on the right so the text stays readable
+   Phones use one simple darkened background instead. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  /* Screen height minus the nav (64px) and the carousel (340px),
+     so both fit on one screen */
+  min-height: clamp(320px, calc(100vh - 64px - 340px), 600px);
+  padding: 2rem 9% 2rem 2rem;
+  background: #5a524e; /* shows while the photo loads */
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Blows up only the right edge of the photo (usually plain background),
+     so the cup itself doesn't appear in the blur */
+  background: url("/assets/landingbg.png") right center / 300% auto no-repeat;
+  filter: blur(28px) brightness(0.85);
+  transform: scale(1.15); /* hides the soft blurred edges */
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 45%, rgba(30, 26, 24, 0.25) 100%);
+}
+
+.hero-photo {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  /* 100% = whole photo visible. Make it bigger (e.g. 120%) to zoom in. */
+  height: 100%;
+  width: auto;
+  max-width: none;
+  /* Fades the right edge so it blends into the blurred layer */
+  -webkit-mask-image: linear-gradient(to right, #000 75%, transparent);
+  mask-image: linear-gradient(to right, #000 75%, transparent);
+}
+
+@media (width < 601px) {
+  /* Center the text and darken the photo so the title stays readable */
+  .hero {
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    min-height: 300px;
+    background:
+      linear-gradient(rgba(30, 26, 24, 0.45), rgba(30, 26, 24, 0.45)),
+      url("/assets/landingbg.png") 30% center / cover no-repeat,
+      #5a524e;
+  }
+
+  .hero-photo,
+  .hero::before,
+  .hero::after {
+    display: none;
+  }
+}
+
+/* Decorative stars around the "Glowie world" title */
+.sparkle {
+  position: absolute;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+}
+
+.sparkle-big   { top: -0.45em; left: 52%; font-size: 0.32em; }
+.sparkle-small { top: -0.38em; left: 68%; font-size: 0.14em; }
+.sparkle-left  { top: -0.05em; left: 40%; font-size: 0.16em; }
+.sparkle-right { top: -0.2em;  left: 82%; font-size: 0.2em; }
